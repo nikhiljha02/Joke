@@ -1,58 +1,69 @@
-import React from "react";
-import { useState } from "react";
+import React, { useState } from "react";
 
 function Card({ data, state }) {
-  const [toogle, setToggle] = useState(true);
+  const [liked, setLiked] = useState({});
+
   function prevClick() {
-    state((prev) => {
-      let a = prev - 1;
-      if (a === 0) return prev;
-      return prev - 1;
-    });
+    state((prev) => (prev <= 1 ? prev : prev - 1));
   }
 
-  function NextClick() {
-    state((prev) => {
-      let a = prev + 1;
-      if (a === 31) {
-        prev = 1;
-      }
-      return prev + 1;
-    });
+  function nextClick() {
+    state((prev) => (prev >= 31 ? 1 : prev + 1));
+  }
+
+  function toggleLike(i) {
+    setLiked((prev) => ({
+      ...prev,
+      [i]: !prev[i],
+    }));
   }
 
   return (
-    <div className="px-4 py-6  min-h-screen">
+    <div className="px-4 py-8 min-h-screen bg-gray-900">
+      {/* Header */}
+      <h1 className="text-center text-white text-2xl font-bold mb-6">
+        😂 Joke Feed
+      </h1>
+
       {/* Buttons */}
-      <div className="flex gap-3 mb-6 justify-center">
+      <div className="flex gap-3 mb-8 justify-center">
         <button
           onClick={prevClick}
-          className="px-4 py-2 rounded-full bg-gray-300 text-sm sm:text-base hover:bg-gray-400 active:scale-95 transition"
+          className="px-5 py-2 rounded-full bg-gray-700 text-white hover:bg-gray-600 active:scale-95 transition"
         >
-          Prev
+          ← Prev
         </button>
 
         <button
-          onClick={NextClick}
-          className="px-4 py-2 rounded-full bg-blue-500 text-white text-sm sm:text-base hover:bg-blue-600 active:scale-95 transition"
+          onClick={nextClick}
+          className="px-5 py-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 active:scale-95 transition"
         >
-          Next
+          Next →
         </button>
       </div>
 
-      {/* Cards Grid */}
-      <div
-        className="grid gap-4 
-                      grid-cols-1 
-                      sm:grid-cols-2 
-                      lg:grid-cols-3"
-      >
+      {/* Grid */}
+      <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {data.map((ele, i) => (
-          <div key={i} className=" justify-center">
-            <div className="bg-gray-700 shadow-md hover:shadow-xl rounded-2xl p-5 w-fit max-w-sm transition duration-300">
-              <p className="text-white-600 text-sm sm:text-base mb-4 leading-relaxed">
-                {ele.content}
-              </p>
+          <div
+            key={i}
+            className="bg-gray-800 rounded-2xl p-5 shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300"
+          >
+            {/* Joke text */}
+            <p className="text-white text-sm sm:text-base leading-relaxed mb-4">
+              {ele.content}
+            </p>
+
+            {/* Actions */}
+            <div className="flex justify-between items-center">
+              <button
+                onClick={() => toggleLike(i)}
+                className="text-sm px-3 py-1 rounded-full bg-gray-700 hover:bg-gray-600 transition"
+              >
+                {liked[i] ? "🔥 Liked" : "👍 Like"}
+              </button>
+
+              <span className="text-gray-400 text-xs">😂 Funny Feed</span>
             </div>
           </div>
         ))}
